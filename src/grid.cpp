@@ -45,9 +45,9 @@ void Grid::draw(sf::RenderWindow& window){
                 color = sf::Color::Red;
                 break;
             case 4:
-                color = sf::Color::Cyan;
+                color = sf::Color::Yellow;
             case 5:
-                color = sf::Color::Green;
+                color = sf::Color::Blue;
             default:
                 color = sf::Color::Magenta;
                 break;
