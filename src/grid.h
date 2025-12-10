@@ -2,6 +2,7 @@
 #define GRID_H
 
 #include <vector>
+#include <random>
 
 #include <SFML/Graphics.hpp> // more on: https://www.sfml-dev.org/
 
@@ -16,10 +17,14 @@ class Grid{
         // More on this approach of 1D Vector, TODO: write about this that ive learned
         std::vector<Cell> m_currentCells;
         std::vector<Cell> m_nextCells; 
-
-    public:
+        
+        public:
         Grid(int rows, int cols, int cellSize);
         
+        // randomizer - Mersenne Twister
+        std::mt19937 m_mersenneTwister;
+        std::uniform_int_distribution<int> m_die6;
+
         // game state functions
         void reset();
         void randomize();

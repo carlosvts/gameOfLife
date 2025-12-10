@@ -1,10 +1,15 @@
-#include "grid.h"
 #include <iostream>
+#include <random>
+
+#include "grid.h"
 
 Grid::Grid(int rows, int cols, int cellSize)
     : m_rows(rows),
     m_cols(cols),
-    m_cellSize(cellSize)
+    m_cellSize(cellSize),
+    // randomizer - Mersenne Twister
+    m_mersenneTwister(std::random_device{}()),  
+    m_die6(1, 8) // emulates a dice with 8 sides
 {
     // 1d pseudo'2d' array
     m_currentCells.resize(m_rows * cols);
@@ -34,13 +39,13 @@ void Grid::draw(sf::RenderWindow& window){
                 color = sf::Color::Cyan;
                 break;
             case 2:
-                color = sf::Color::Blue;
+                color = sf::Color::Green;
                 break;
             case 3:
                 color = sf::Color::Red;
                 break;
             case 4:
-                color = sf::Color::Yellow;
+                color = sf::Color::Cyan;
             case 5:
                 color = sf::Color::Green;
             default:
@@ -112,6 +117,25 @@ int Grid::counterNeighbours(int row, int col){
     }
     return aliveNeighbours;
 }
+
+void Grid::reset() {
+    for(int i = 0; i < m_currentCells.size(); ++i) {
+        m_currentCells.at(i).isAlive = false;
+        m_currentCells.at(i).age = 0;
+    }
+}
+
+void Grid::randomize() {
+    for (int i = 0; i < m_currentCells.size(); ++i) {
+        // Since the possibilities are from 1 up to 8
+        // choose between 1 or 2 is aprox 25% of cells on the screen
+        if (m_die6(m_mersenneTwister) <= 2){
+            m_currentCells.at(i).isAlive = true;
+            m_currentCells.at(i).age = 0;
+        }
+    }
+}
+
 
 // Getters
 int Grid::getCellSize() const { return m_cellSize; }

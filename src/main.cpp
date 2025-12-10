@@ -19,12 +19,28 @@ int main() {
     if (!font.loadFromFile("UniverseCondensed.ttf")) { 
         return EXIT_FAILURE; 
     }
-    sf::Text text;
-    text.setFont(font);
-    text.setString("Paused");
-    text.setPosition(20.f, 20.f);
-    text.setCharacterSize(30);
-    text.setColor(sf::Color::Red);
+    sf::Text pauseText;
+    pauseText.setFont(font);
+    pauseText.setString("Paused");
+    pauseText.setPosition(30.f, 30.f);
+    pauseText.setCharacterSize(30);
+    pauseText.setFillColor(sf::Color::Red);
+
+    sf::Text commandsHelperText;
+    commandsHelperText.setFont(font);
+    commandsHelperText.setString("Space - Pause\nQ - Randomize\nR - Resets");
+    commandsHelperText.setPosition(WINDOW_WIDTH - 120.f, 30.f);
+    commandsHelperText.setCharacterSize(20);
+    commandsHelperText.setFillColor(sf::Color::White);
+
+    sf::Text title;
+    title.setFont(font);
+    title.setString("Carlos's Game Of Life");
+
+    // Via: https://learnsfml.com/basics/graphics/how-to-center-text/
+    title.setPosition((WINDOW_WIDTH - title.getLocalBounds().width) / 2, 30.f);
+    title.setCharacterSize(24);
+    title.setFillColor(sf::Color::White);
 
     sf::Clock clock;
     bool isRunning = false;
@@ -40,7 +56,13 @@ int main() {
                 std::cout << "X: " << x << " Y: " << y << std::endl;
                 grid.setInput(x, y);
             }
+            // === COMMANDS ===
+            // pause
             if(event.type == sf::Event::KeyPressed && event.key.code == sf::Keyboard::Space) { isRunning = !isRunning; }
+            // reset
+            if(event.type == sf::Event::KeyPressed && event.key.code == sf::Keyboard::R) { grid.reset();}
+            // random
+            if(event.type == sf::Event::KeyPressed && event.key.code == sf::Keyboard::Q) { grid.randomize(); }
         }
 
         clock.getElapsedTime().asMilliseconds();
@@ -51,9 +73,11 @@ int main() {
                 
         window.clear();
         grid.draw(window);
+        window.draw(commandsHelperText);
+        window.draw(title);
         
         if (!isRunning) {
-            window.draw(text);
+            window.draw(pauseText);
         }
         
         window.display();
