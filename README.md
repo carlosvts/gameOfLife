@@ -32,9 +32,8 @@ This project utilizes a 1d vector (`std::vector`) to represent a 2 dimensional v
 | :--- | :--- |
 | **Left Click** | Draw/Toggle cell state |
 | **Space** | Pause / Resume Simulation |
-| **R** | Reset grid |
+| **R** | Clear grid |
 | **Q** | Randomize grid |
-| **C** | Clear grid (Reset) |
 
 ## How to Build and Run
 
